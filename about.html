@@ -21,10 +21,69 @@
         <h2>About Me</h2>
         <p>Hi, I'm Josh! I'm a passionate computer science student with a keen interest in programming and electronics. I love working on hands-on projects that challenge me to learn and grow.</p>
     </section>
+    <section class="card">
+        <h2>Contact me</h2>
+        <form id="contact-form" NOVALIDATE>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required ARIA-DESCRIBEDBY="name-error">
+            <p id="name-error" CLASS="error-message" aria-live="polite"></p>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required aria-describedby="email-error"> 
+        <p id="email-error" class="error-message" aria-live="polite"></p>
+            
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" name="subject" required aria-describedby="subject-error">
+            <p id="subject-error" class="error-message" aria-live="polite"></p>
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea>
+            <p id="message-error" class="error-message" aria-live="polite"></p>
+            <button type="submit">Send</button>
+        </form>.<p id="form-status" role="status"></p>
+    </section>
+        <p>If you'd like to get in touch, feel free to reach out via email at
 </main>
 
 <footer>
     <p>2026 Josh's Portfolio. All rights reserved.</p>
 </footer>
+<script>
+const form = document.getElementById("contact-form");
+const fields = ["name", "email", "subject", "message"];
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let firstInvalid = null;
+
+    fields.forEach(function(id) {
+        const field = document.getElementById(id);
+        const error = document.getElementById(id + "-error");
+
+        field.setCustomValidity("");
+
+        if (!field.value.trim()) {
+            error.textContent = "This field is required.";
+        } else if (!field.checkValidity()) {
+            error.textContent = "Please enter a valid value.";
+        } else {
+            error.textContent = "";
+        }
+
+        const invalid = error.textContent !== "";
+        field.setAttribute("aria-invalid", String(invalid));
+
+        if (invalid && !firstInvalid) {
+            firstInvalid = field;
+        }
+    });
+
+    if (firstInvalid) {
+        firstInvalid.focus();
+    } else {
+        document.getElementById("form-status").textContent =
+            "Form validated successfully. Message not sent.";
+    }
+});
+</script>
 </body>
 </html>

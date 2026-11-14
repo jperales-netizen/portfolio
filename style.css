@@ -69,9 +69,12 @@ main {
     margin: 0 auto;
     padding: 32px 0;
 }
+/*gestalt principles:proximity and similarity
+*/
 
 .card {
     padding: 24px;
+    MARGIN-BOTTOM: 24PX;
     border: 1px solid #29415f;
     border-radius: 16px;
     background: var(--color-surface);
@@ -100,4 +103,14 @@ footer p {
     main {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+}
+#contact-form label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+#contact-form input,
+#contact-form textarea {
+    display: block;
+    margin-bottom: 12px;
 }
