@@ -114,3 +114,119 @@ footer p {
     display: block;
     margin-bottom: 12px;
 }
+/* Dark mode */
+body.dark-mode {
+    background-color: #121212;
+    color: #f1f1f1;
+}
+
+body.dark-mode header,
+body.dark-mode footer {
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+body.dark-mode section {
+    background-color: #242424;
+    color: #f1f1f1;
+}
+
+body.dark-mode a {
+    color: #90caf9;
+}
+
+/* Theme button */
+#theme-toggle {
+    padding: 10px 16px;
+    border: 1px solid #888;
+    border-radius: 8px;
+    background-color: #222;
+    color: white;
+    cursor: pointer;
+}
+
+body.dark-mode #theme-toggle {
+    background-color: #f1f1f1;
+    color: #121212;
+}
+
+/* Keyboard accessibility */
+#theme-toggle:focus-visible {
+    outline: 3px solid #2196f3;
+    outline-offset: 4px;
+}
+/* Theme button positioning and styling */
+header {
+    position: relative;
+}
+
+#theme-toggle {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    padding: 8px 18px;
+    border: 1px solid #00d9e8;
+    border-radius: 25px;
+    background-color: transparent;
+    color: #007b85;
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+body.dark-mode #theme-toggle {
+    background-color: transparent;
+    color: #00d9e8;
+}
+
+#theme-toggle:hover {
+    background-color: #00d9e8;
+    color: #121212;
+    box-shadow: 0 0 12px #00d9e880;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    #theme-toggle {
+        position: static;
+        margin-top: 10px;
+    }
+}
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #00d9e8;
+    outline-offset: 4px;
+}
+/* GitHub profile card */
+#github-profile {
+    text-align: center;
+}
+
+#github-profile img {
+    border: 3px solid #00d9e8;
+    margin: 10px auto;
+}
+
+#github-profile h3 {
+    color: inherit;
+    font-size: 20px;
+}
+
+#github-profile a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: 1px solid #00d9e8;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+#github-profile a:hover {
+    background-color: #00d9e8;
+    color: #121212;
+    box-shadow: 0 0 12px #00d9e880;
+}

@@ -14,6 +14,9 @@
         <a href="projects.html">projects/work</a>
         <a href="about.html">about/contact</a>
     </nav>
+<button id="theme-toggle" type="button">
+    Dark Mode
+</button>
 </header>
 
 <main>
@@ -47,43 +50,8 @@
     <p>2026 Josh's Portfolio. All rights reserved.</p>
 </footer>
 <script>
-const form = document.getElementById("contact-form");
-const fields = ["name", "email", "subject", "message"];
 
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    let firstInvalid = null;
-
-    fields.forEach(function(id) {
-        const field = document.getElementById(id);
-        const error = document.getElementById(id + "-error");
-
-        field.setCustomValidity("");
-
-        if (!field.value.trim()) {
-            error.textContent = "This field is required.";
-        } else if (!field.checkValidity()) {
-            error.textContent = "Please enter a valid value.";
-        } else {
-            error.textContent = "";
-        }
-
-        const invalid = error.textContent !== "";
-        field.setAttribute("aria-invalid", String(invalid));
-
-        if (invalid && !firstInvalid) {
-            firstInvalid = field;
-        }
-    });
-
-    if (firstInvalid) {
-        firstInvalid.focus();
-    } else {
-        document.getElementById("form-status").textContent =
-            "Form validated successfully. Message not sent.";
-    }
-});
 </script>
+<script src="script.js"></script>
 </body>
 </html>
